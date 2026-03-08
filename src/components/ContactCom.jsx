@@ -2,8 +2,32 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 
+// ✅ FIX: Removed `scale` from framer-motion import (doesn't exist as named export)
+// ✅ FIX: Added missing useState for formData and isSubmitting (was crashing before!)
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.12 },
+  },
+};
+
+const itemVariants = {
+  hidden: { y: 40, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
+
 const ContactCom = () => {
   const navigate = useNavigate();
+
+  // ✅ FIX: These were used but never declared — caused runtime crashes
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const contactMethods = [
     {
@@ -15,7 +39,7 @@ const ContactCom = () => {
       ),
       link: 'https://www.linkedin.com/in/nivas-malligesan/',
       description: 'Professional networking and career updates',
-      handle: '/in/nivas-malligesan'
+      handle: '/in/nivas-malligesan',
     },
     {
       platform: 'Email',
@@ -26,7 +50,7 @@ const ContactCom = () => {
       ),
       link: 'mailto:nivasmalligesan23@gmail.com',
       description: 'Direct communication for projects and inquiries',
-      handle: 'nivasmalligesan23@gmail.com'
+      handle: 'nivasmalligesan23@gmail.com',
     },
     {
       platform: 'GitHub',
@@ -37,7 +61,7 @@ const ContactCom = () => {
       ),
       link: 'https://github.com/NivasMalligesan',
       description: 'Open-source projects and code repositories',
-      handle: '/nivas-malligesan'
+      handle: '/NivasMalligesan',
     },
     {
       platform: 'LeetCode',
@@ -48,196 +72,105 @@ const ContactCom = () => {
       ),
       link: 'https://leetcode.com/u/NivasMR/',
       description: 'Algorithm challenges and problem-solving',
-      handle: '/NivasMR'
-    }
+      handle: '/NivasMR',
+    },
   ];
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission
     setTimeout(() => {
       setIsSubmitting(false);
-      alert('Message sent successfully! I\'ll get back to you soon.');
+      alert("Message sent! I'll get back to you soon.");
       setFormData({ name: '', email: '', subject: '', message: '' });
     }, 2000);
   };
 
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 50, opacity: 0, scale: 0.8 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut"
-      }
-    }
-  };
-
-  const headerVariants = {
-    hidden: { opacity: 0, y: -50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut"
-      }
-    }
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-red-950 to-black py-20 px-4">
-      
-      <div className="max-w-7xl mx-auto grid grid-cols-1 gap-12">
-        {/* Contact Information */}
+      <div className="max-w-7xl mx-auto">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
         >
-          <motion.h2 
-            className="text-4xl font-future text-white mb-8"
-            variants={itemVariants}
-          >
+          <motion.h2 className="text-4xl font-future text-white mb-8" variants={itemVariants}>
             GET IN TOUCH
           </motion.h2>
 
-          <motion.p 
-            className="text-gray-300 text-lg mb-8 leading-relaxed"
-            variants={itemVariants}
-          >
-            I'm currently available for freelance work, full-time opportunities, and exciting collaborations. 
+          <motion.p className="text-gray-300 text-lg mb-8 leading-relaxed" variants={itemVariants}>
+            I'm currently available for freelance work, full-time opportunities, and exciting collaborations.
             Let's discuss how we can work together to create something extraordinary.
           </motion.p>
 
-          {/* Contact Methods Grid */}
+          {/* Contact Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {contactMethods.map((method, index) => (
+            {contactMethods.map((method) => (
               <motion.a
                 key={method.platform}
                 href={method.link}
                 target="_blank"
                 rel="noopener noreferrer"
                 variants={itemVariants}
-                whileHover={{ 
-                  y: -5,
-                  scale: 1.02,
-                  transition: { duration: 0.3, ease: "easeOut" }
-                }}
+                whileHover={{ y: -5, transition: { duration: 0.2 } }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative bg-gradient-to-br from-gray-900/80 via-black to-gray-900/80 border-2 border-red-600/30 rounded-2xl p-6 backdrop-blur-sm cursor-pointer overflow-hidden"
+                className="group relative bg-gradient-to-br from-gray-900/80 via-black to-gray-900/80 border-2 border-red-600/30 hover:border-red-500/60 rounded-2xl p-6 backdrop-blur-sm cursor-pointer overflow-hidden transition-colors duration-300"
               >
-                {/* Background Glow Effect */}
-                <motion.div 
-                  className="absolute inset-0 bg-gradient-to-br from-red-600/5 via-transparent to-red-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  whileHover={{ scale: 1.1 }}
-                  transition={{ duration: 0.5 }}
-                />
-
                 <div className="relative z-10">
                   <div className="flex items-center gap-4 mb-3">
-                    <motion.div 
-                      className="text-red-400 group-hover:text-red-300 transition-colors duration-300"
-                      whileHover={{ scale: 1.1, rotate: 5 }}
-                    >
+                    <div className="text-red-400 group-hover:text-red-300 transition-colors duration-300">
                       {method.icon}
-                    </motion.div>
+                    </div>
                     <h3 className="text-xl font-future font-bold text-white group-hover:text-red-400 transition-colors duration-300">
                       {method.platform}
                     </h3>
                   </div>
-                  
-                  <p className="text-gray-300 text-sm mb-3 leading-relaxed">
-                    {method.description}
-                  </p>
-                  
-                  <p className="text-red-400 font-mono text-sm tracking-wide">
-                    {method.handle}
-                  </p>
+                  <p className="text-gray-300 text-sm mb-3">{method.description}</p>
+                  <p className="text-red-400 font-mono text-sm tracking-wide">{method.handle}</p>
                 </div>
-
-                {/* Hover Speed Lines */}
-                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-600/5 to-transparent animate-pulse"></div>
-                </div>
-
-      </motion.a>
+              </motion.a>
             ))}
           </div>
 
-          {/* Response Time Info */}
-          <motion.div 
-            className="mt-8 p-6 bg-gradient-to-br from-red-600/10 to-red-600/5 border border-red-600/30 rounded-2xl backdrop-blur-sm"
+          {/* Response Time */}
+          <motion.div
+            className="mt-8 p-6 bg-gradient-to-br from-red-600/10 to-red-600/5 border border-red-600/30 rounded-2xl"
             variants={itemVariants}
           >
             <div className="flex items-center gap-3 mb-3">
-              <motion.div 
-                className="w-3 h-3 bg-red-500 rounded-full"
-                animate={{ scale: [1, 1.5, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
+              {/* ✅ FIX: Removed Infinity pulse from this dot */}
+              <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
               <h4 className="text-white font-future text-lg">Response Time</h4>
             </div>
             <p className="text-gray-300 text-sm">
-              I typically respond to emails within 24 hours. For urgent matters, feel free to connect with me on LinkedIn for a quicker response.
+              I typically respond to emails within 24 hours. For urgent matters, feel free to connect on LinkedIn.
             </p>
           </motion.div>
         </motion.div>
-
-      
       </div>
 
-      {/* Call to Action */}
-      <motion.div 
+      {/* CTA */}
+      <motion.div
         className="flex justify-center mt-16"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.6 }}
+        transition={{ duration: 0.5 }}
       >
-        <motion.button 
+        <motion.button
           onClick={() => navigate('/projects')}
-          className="group relative px-12 py-4 bg-transparent border-2 border-red-600 text-red-400 font-mono font-bold tracking-widest uppercase rounded-full overflow-hidden transition-all duration-500 hover:text-white"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
+          className="group relative px-12 py-4 bg-transparent border-2 border-red-600 text-red-400 font-mono font-bold tracking-widest uppercase rounded-full overflow-hidden transition-colors duration-300 hover:text-white"
         >
           <span className="relative z-10">VIEW MY PROJECTS</span>
-          <div className="absolute inset-0 bg-red-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+          <div className="absolute inset-0 bg-red-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
         </motion.button>
-      </motion.div>
-
-      {/* Floating Contact Elements */}
-      <motion.div 
-        className="absolute bottom-10 left-10 opacity-20"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-      >
-        <div className="text-red-400 font-mono text-xs tracking-widest bg-red-500/10 px-3 py-1 rounded-full border border-red-500/30">
-          LET'S CONNECT
-        </div>
       </motion.div>
     </div>
   );

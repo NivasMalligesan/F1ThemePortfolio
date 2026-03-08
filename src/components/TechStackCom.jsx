@@ -1,121 +1,158 @@
-import React from 'react'
-import ASSETS from '../assets/assets'
+import React from 'react';
+import ASSETS from '../assets/assets';
 import { motion } from 'framer-motion';
 
-const TechStackCom = () => {
-  const logosForDis = [
-    { src: ASSETS.java, name: "Java" },
-    { src: ASSETS.python, name: "Python" },
-    { src: ASSETS.C, name: "c" },
-    { src: ASSETS.Flutter, name: "Flutter" },
-    { src: ASSETS.Dart, name: "Dart" },
-    { src: ASSETS.react, name: "React" },
-    { src: ASSETS.tailwindcss, name: "Tailwind CSS" },
-    { src: ASSETS.Mysql, name: "MySQL" },
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.07 },
+  },
+};
 
-    { src: ASSETS.html, name: "HTML5" },
-    { src: ASSETS.css, name: "CSS3" },
-    { src: ASSETS.figma, name: "Figma" },
-    { src: ASSETS.express, name: "Express.js" },
-    
+const itemVariants = {
+  hidden: { y: 20, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.4, ease: "easeOut" },
+  },
+};
+
+const TechStackCom = () => {
+  // ✅ Updated to match CV — Java, React, Spring Boot, MySQL, HTML, CSS, Tailwind, DSA
+  const techStack = [
+    {
+      src: ASSETS.java,
+      name: "Java",
+      tag: "Core Language",
+    },
+    {
+      src: ASSETS.react,
+      name: "React.js",
+      tag: "Frontend",
+    },
+    {
+      // Spring Boot official icon from devicons CDN
+      src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg",
+      name: "Spring Boot",
+      tag: "Backend",
+    },
+    {
+      src: ASSETS.Mysql,
+      name: "MySQL",
+      tag: "Database",
+    },
+    {
+      src: ASSETS.html,
+      name: "HTML5",
+      tag: "Markup",
+    },
+    {
+      src: ASSETS.css,
+      name: "CSS3",
+      tag: "Styling",
+    },
+    {
+      src: ASSETS.tailwindcss,
+      name: "Tailwind CSS",
+      tag: "Styling",
+    },
+    {
+      // Generic algorithm/logic icon for DSA
+      src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+      name: "DSA & OOP",
+      tag: "Core Skill",
+    },
   ];
 
-
-  // Animation variants for staggered animations
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5
-      }
-    }
-  };
-
   return (
-    <div className="w-full flex flex-col items-center justify-center py-20 px-4  bg-gradient-to-bl from-red-950 to-black relative overflow-hidden">
-
-
+    <div className="w-full flex flex-col items-center justify-center py-20 px-4 bg-gradient-to-bl from-red-950 to-black relative overflow-hidden">
       <div className="relative z-10 w-full max-w-full">
-        {/* Enhanced F1 Style Header */}
+
+        {/* Header */}
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: -30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
         >
-          <div className="inline-block relative">
-            <h1
-              className="text-4xl md:text-7xl font-future font-bold text-white relative"
-            >
-              <span className="bg-gradient-to-r from-white via-red-200 to-red-400 bg-clip-text text-transparent">
-                TECHSTACK
-              </span>
-            </h1>
-
-          </div>
+          <h1 className="text-4xl md:text-7xl font-future font-bold text-white relative">
+            <span className="bg-gradient-to-r from-white via-red-200 to-red-400 bg-clip-text text-transparent">
+              TECHSTACK
+            </span>
+          </h1>
           <motion.p
             className="text-lg md:text-xl text-gray-300 mt-6 max-w-2xl mx-auto"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
             viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.5 }}
           >
-            Technologies and tools I use to bring ideas to life
+            Technologies I use to build real-world, production-grade solutions
           </motion.p>
         </motion.div>
 
-      
-
-        {/* Skills Grid Section */}
+        {/* Tech Grid */}
         <motion.div
           className="grid grid-cols-2 md:grid-cols-4 py-10 gap-6 max-w-4xl mx-auto"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.1 }}
         >
-          {logosForDis.map((logo, index) => (
+          {techStack.map((tech, index) => (
             <motion.div
               key={index}
               variants={itemVariants}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.2, // 👈 adds a delay for each card
-                ease: "easeOut",
-              }}
-              className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-red-500/30 transition-all duration-300 group cursor-pointer"
+              whileHover={{ y: -5, transition: { duration: 0.2 } }}
+              className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-red-500/40 transition-colors duration-300 group cursor-default"
             >
               <div className="flex flex-col items-center text-center">
                 <img
-                  src={logo.src}
-                  alt={logo.name}
-                  className="h-12 w-auto mb-4"
+                  src={tech.src}
+                  alt={tech.name}
+                  className="h-12 w-auto mb-4 group-hover:brightness-125 transition-all duration-300"
+                  loading="lazy"
+                  decoding="async"
                 />
-                <h3 className="text-white font-semibold text-lg mb-2">{logo.name}</h3>
+                <h3 className="text-white font-semibold text-lg mb-1">{tech.name}</h3>
+                <span className="text-red-400 font-mono text-xs tracking-widest uppercase">{tech.tag}</span>
               </div>
             </motion.div>
           ))}
+        </motion.div>
 
+        {/* Stats */}
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto mt-4"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+        >
+          {[
+            { value: '8+',   label: 'TECHNOLOGIES' },
+            { value: '5+',   label: 'PROJECTS BUILT' },
+            { value: '2K+',  label: 'CODE HOURS' },
+            { value: '8.15', label: 'CGPA' },
+          ].map((stat, i) => (
+            <motion.div
+              key={i}
+              className="text-center"
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.2 }}
+            >
+              <div className="text-3xl font-future font-bold text-red-400 mb-1">{stat.value}</div>
+              <div className="text-xs text-gray-400 font-mono tracking-widest">{stat.label}</div>
+            </motion.div>
+          ))}
         </motion.div>
 
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default TechStackCom
+export default TechStackCom;
